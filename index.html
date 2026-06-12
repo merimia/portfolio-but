@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portfolio BUT Informatique — Ayat Merimi</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Lora:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; font-size: 16px; }
+    body { font-family: 'Inter', system-ui, sans-serif; background: #F8F9FA; color: #1C1C1E; line-height: 1.7; }
+
+    :root {
+      --blue: #2563EB; --blue-light: #EFF6FF; --slate: #64748B;
+      --border: #E2E8F0; --card: #FFFFFF; --radius: 10px;
+      --shadow: 0 1px 3px rgba(0,0,0,.07), 0 4px 16px rgba(0,0,0,.06); --max: 900px;
+    }
+
+    /* ── Nav ── */
+    nav { position: sticky; top: 0; z-index: 100; background: rgba(248,249,250,.92); backdrop-filter: blur(8px); border-bottom: 1px solid var(--border); }
+    .nav-inner { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; height: 58px; display: flex; align-items: center; justify-content: space-between; gap: 1rem; }
+    .nav-logo { font-weight: 600; font-size: .95rem; color: #1C1C1E; text-decoration: none; letter-spacing: -.01em; white-space: nowrap; }
+    .nav-links { display: flex; gap: .2rem; align-items: center; flex-wrap: wrap; }
+    .nav-links a { font-size: .82rem; font-weight: 500; color: var(--slate); text-decoration: none; padding: .3rem .65rem; border-radius: 6px; transition: background .15s, color .15s; }
+    .nav-links a:hover { background: var(--blue-light); color: var(--blue); }
+    .lang-btn { margin-left: .5rem; padding: .28rem .75rem; border: 1.5px solid var(--border); border-radius: 20px; font-size: .8rem; font-weight: 600; cursor: pointer; background: white; color: var(--slate); transition: border-color .15s, color .15s; letter-spacing: .03em; }
+    .lang-btn:hover { border-color: var(--blue); color: var(--blue); }
+
+    /* ── Layout ── */
+    .page { max-width: var(--max); margin: 0 auto; padding: 0 1.5rem; }
+
+    /* ── Hero ── */
+    .hero { padding: 5rem 0 3.5rem; border-bottom: 1px solid var(--border); }
+    .hero-tag { display: inline-block; font-size: .75rem; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; color: var(--blue); background: var(--blue-light); padding: .25rem .7rem; border-radius: 20px; margin-bottom: 1.2rem; }
+    .hero h1 { font-family: 'Lora', Georgia, serif; font-size: clamp(2rem, 4vw, 2.8rem); font-weight: 600; line-height: 1.2; color: #1C1C1E; margin-bottom: .6rem; }
+    .hero-sub { font-size: 1.05rem; color: var(--slate); max-width: 600px; margin-bottom: 1.8rem; }
+    .hero-meta { display: flex; flex-wrap: wrap; gap: .6rem; }
+    .badge { display: inline-flex; align-items: center; gap: .35rem; font-size: .8rem; font-weight: 500; color: #374151; background: white; border: 1px solid var(--border); padding: .3rem .8rem; border-radius: 20px; }
+
+    /* ── Sections ── */
+    section { padding: 4rem 0; border-bottom: 1px solid var(--border); }
+    section:last-of-type { border-bottom: none; }
+    .section-label { font-size: .72rem; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--blue); margin-bottom: .5rem; }
+    .section-title { font-family: 'Lora', Georgia, serif; font-size: 1.6rem; font-weight: 600; color: #1C1C1E; margin-bottom: .5rem; }
+    .section-desc { color: var(--slate); font-size: .95rem; max-width: 640px; margin-bottom: 2.5rem; }
+
+    /* ── Cards ── */
+    .cards { display: grid; gap: 1.2rem; }
+    .card { background: var(--card); border: 1px solid var(--border); border-radius: var(--radius); padding: 1.5rem 1.6rem; box-shadow: var(--shadow); transition: box-shadow .2s, transform .2s; }
+    .card:hover { box-shadow: 0 4px 24px rgba(0,0,0,.1); transform: translateY(-1px); }
+    .card-header { display: flex; align-items: flex-start; gap: 1rem; margin-bottom: .9rem; }
+    .card-icon { width: 40px; height: 40px; border-radius: 8px; background: var(--blue-light); display: flex; align-items: center; justify-content: center; font-size: 1.1rem; flex-shrink: 0; }
+    .card-title { font-size: 1rem; font-weight: 600; color: #1C1C1E; margin-bottom: .15rem; line-height: 1.3; }
+    .card-context { font-size: .8rem; color: var(--slate); font-weight: 400; }
+    .card-body { font-size: .9rem; color: #374151; line-height: 1.65; margin-bottom: 1rem; }
+    .card-body ul { padding-left: 1.1rem; margin-top: .4rem; }
+    .card-body li { margin-bottom: .2rem; }
+    .tags { display: flex; flex-wrap: wrap; gap: .4rem; margin-bottom: .9rem; }
+    .tag { font-size: .72rem; font-weight: 500; background: #F1F5F9; color: #475569; padding: .2rem .6rem; border-radius: 4px; border: 1px solid #E2E8F0; }
+
+    /* ── Proof Accordion ── */
+    .proof-group { display: flex; flex-direction: column; gap: .5rem; margin-top: .2rem; }
+
+    details.proof { border: 1px solid #BFDBFE; border-radius: 7px; overflow: hidden; background: white; }
+    details.proof > summary {
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .5rem .9rem;
+      font-size: .82rem;
+      font-weight: 500;
+      color: var(--blue);
+      background: var(--blue-light);
+      user-select: none;
+      transition: background .15s;
+    }
+    details.proof > summary::-webkit-details-marker { display: none; }
+    details.proof > summary::marker { display: none; }
+    details.proof > summary:hover { background: #DBEAFE; }
+    .proof-arrow {
+      display: inline-block;
+      font-style: normal;
+      line-height: 1;
+      transition: transform .2s;
+      color: var(--blue);
+      font-size: .85rem;
+    }
+    details.proof[open] > summary .proof-arrow { transform: rotate(90deg); }
+    .proof-icon { font-size: .9rem; }
+
+    .proof-body {
+      padding: 1rem;
+      background: #FAFBFF;
+      border-top: 1px solid #BFDBFE;
+    }
+    .proof-body img {
+      max-width: 100%;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      display: block;
+    }
+    .proof-body iframe {
+      width: 100%;
+      height: 520px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: white;
+    }
+    .proof-caption {
+      font-size: .78rem;
+      color: var(--slate);
+      margin-top: .5rem;
+      font-style: italic;
+    }
+    .proof-missing {
+      font-size: .82rem;
+      color: #9CA3AF;
+      font-style: italic;
+      padding: .4rem 0;
+    }
+    /* External link inside proof (for GitLab etc.) */
+    .proof-extlink {
+      display: inline-flex;
+      align-items: center;
+      gap: .3rem;
+      font-size: .83rem;
+      font-weight: 500;
+      color: var(--blue);
+      text-decoration: none;
+      padding: .5rem 0;
+    }
+    .proof-extlink:hover { text-decoration: underline; }
+
+    /* ── Skills grid ── */
+    .skills-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 1rem; }
+    .skill-card { background: white; border: 1px solid var(--border); border-radius: var(--radius); padding: 1.2rem 1.4rem; }
+    .skill-cat { font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .07em; color: var(--blue); margin-bottom: .5rem; }
+    .skill-list { font-size: .88rem; color: #374151; line-height: 1.8; }
+
+    /* ── Timeline ── */
+    .timeline { position: relative; }
+    .timeline::before { content: ''; position: absolute; left: 11px; top: 0; bottom: 0; width: 2px; background: var(--border); }
+    .tl-item { position: relative; padding-left: 2.2rem; padding-bottom: 2rem; }
+    .tl-item:last-child { padding-bottom: 0; }
+    .tl-dot { position: absolute; left: 4px; top: 5px; width: 16px; height: 16px; border-radius: 50%; background: white; border: 2px solid var(--blue); }
+    .tl-date { font-size: .78rem; font-weight: 600; color: var(--blue); letter-spacing: .03em; margin-bottom: .2rem; }
+    .tl-title { font-weight: 600; font-size: .95rem; color: #1C1C1E; margin-bottom: .1rem; }
+    .tl-org { font-size: .85rem; color: var(--slate); }
+    .tl-desc { font-size: .88rem; color: #4B5563; margin-top: .35rem; max-width: 580px; }
+
+    /* ── Footer ── */
+    footer { max-width: var(--max); margin: 0 auto; padding: 2.5rem 1.5rem; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem; border-top: 1px solid var(--border); font-size: .85rem; color: var(--slate); }
+    footer a { color: var(--slate); text-decoration: none; }
+    footer a:hover { color: var(--blue); }
+    .footer-links { display: flex; gap: 1.2rem; }
+
+    @media (max-width: 640px) {
+      .nav-links a[data-hide-mobile] { display: none; }
+      .hero { padding: 3rem 0 2.5rem; }
+    }
+  </style>
+</head>
+<body>
+
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="nav-logo">Ayat Merimi — Portfolio BUT</a>
+    <div class="nav-links">
+      <a href="#ue1">UE1</a>
+      <a href="#ue2">UE2</a>
+      <a href="#ue6">UE6</a>
+      <a href="#presence" data-hide-mobile data-fr="En ligne" data-en="Online">En ligne</a>
+      <a href="#parcours" data-hide-mobile data-fr="Parcours" data-en="Journey">Parcours</a>
+      <a href="#apprentissages" data-hide-mobile data-fr="Apprentissages" data-en="Learnings">Apprentissages</a>
+      <a href="#remerciements" data-hide-mobile data-fr="Remerciements" data-en="Acknowledgements">Remerciements</a>
+      <button class="lang-btn" id="langBtn" onclick="toggleLang()">EN</button>
+    </div>
+  </div>
+</nav>
+
+<div class="page">
+
+  <!-- ══ HERO ══ -->
+  <div class="hero">
+    <span class="hero-tag" data-fr="Portfolio académique — BUT Informatique · Université de Lorraine" data-en="Academic Portfolio — Computer Science Degree · Université de Lorraine">Portfolio académique — BUT Informatique · Université de Lorraine</span>
+    <h1>Ayat Merimi</h1>
+    <p class="hero-sub" data-fr="Trois ans de formation en développement logiciel, optimisation algorithmique et travail en équipe — à travers projets académiques, SAÉ et stages en entreprise." data-en="Three years of training in software development, algorithmic optimisation and teamwork — through academic projects, practical assignments and internships.">Trois ans de formation en développement logiciel, optimisation algorithmique et travail en équipe — à travers projets académiques, SAÉ et stages en entreprise.</p>
+    <div class="hero-meta">
+      <span class="badge">🎓 <span data-fr="BUT Informatique — Parcours RA" data-en="BSc Computer Science — RA Track">BUT Informatique — Parcours RA</span></span>
+      <span class="badge">🏛️ Université de Lorraine</span>
+      <span class="badge">📅 2023 – 2026</span>
+      <span class="badge">🌐 <span data-fr="Bilingue FR / EN" data-en="Bilingual FR / EN">Bilingue FR / EN</span></span>
+    </div>
+  </div>
+
+  <!-- ══════════ UE1 ══════════ -->
+  <section id="ue1">
+    <div class="section-label" data-fr="Compétence 1" data-en="Competency 1">Compétence 1</div>
+    <h2 class="section-title" data-fr="UE1 — Réaliser un développement d'application" data-en="UE1 — Building Software Applications">UE1 — Réaliser un développement d'application</h2>
+    <p class="section-desc" data-fr="Concevoir, coder et livrer des applications répondant à un besoin réel : du front-end au back-end, de la base de données à l'interface utilisateur, en mobilisant algorithmique, POO et outils du développeur professionnel." data-en="Designing, coding and delivering applications that meet real-world needs: from front-end to back-end, database to user interface, using algorithms, OOP and professional developer tooling.">Concevoir, coder et livrer des applications répondant à un besoin réel : du front-end au back-end, de la base de données à l'interface utilisateur, en mobilisant algorithmique, POO et outils du développeur professionnel.</p>
+
+    <div class="cards">
+
+      <!-- Jardin de Cocagne -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🌱</div>
+          <div>
+            <div class="card-title" data-fr="Plateforme « Jardin de Cocagne »" data-en="&ldquo;Jardin de Cocagne&rdquo; Platform">Plateforme « Jardin de Cocagne »</div>
+            <div class="card-context" data-fr="SAÉ — Projet fil rouge · S5/S6" data-en="Practical Assignment — Year 3 capstone project">SAÉ — Projet fil rouge · S5/S6</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Application web et mobile complète pour un réseau d'agriculture solidaire : interface client (panier, paiement sécurisé, suivi de commande), interface d'administration (livraisons, itinéraires, tableaux de bord analytiques) et application Android native avec suivi en temps réel." data-en="Full-stack web and mobile application for a community agriculture network: client interface (basket, secure payment, order tracking), administration interface (deliveries, routes, analytics dashboards) and native Android app with real-time tracking.">Application web et mobile complète pour un réseau d'agriculture solidaire : interface client (panier, paiement sécurisé, suivi de commande), interface d'administration (livraisons, itinéraires, tableaux de bord analytiques) et application Android native avec suivi en temps réel.</span>
+          <ul>
+            <li data-fr="Architecture MVC — séparation claire des responsabilités" data-en="MVC architecture — clear separation of concerns">Architecture MVC — séparation claire des responsabilités</li>
+            <li data-fr="Contrôle d'accès par rôles (RBAC) et paiement sécurisé" data-en="Role-based access control (RBAC) and secure payment">Contrôle d'accès par rôles (RBAC) et paiement sécurisé</li>
+            <li data-fr="Application Android Studio avec itinéraires en temps réel" data-en="Android Studio app with real-time routes">Application Android Studio avec itinéraires en temps réel</li>
+          </ul>
+        </div>
+        <div class="tags">
+          <span class="tag">PHP</span><span class="tag">Angular</span><span class="tag">Node.js</span>
+          <span class="tag">Android Studio</span><span class="tag">MariaDB</span><span class="tag">RBAC</span>
+        </div>
+        <div class="proof-group">
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">🖼️</span> <span data-fr="Capture — Interface principale" data-en="Screenshot — Main interface">Capture — Interface principale</span></summary>
+            <div class="proof-body">
+              <img src="preuves/jardin-cocagne.png" alt="Jardin de Cocagne" onerror="this.parentElement.innerHTML='<p class=proof-missing>Image à ajouter : preuves/jardin-cocagne.png</p>'">
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- Site club équitation -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🏇</div>
+          <div>
+            <div class="card-title" data-fr="Site web — Club de sport (équitation)" data-en="Website — Sports Club (Equestrian)">Site web — Club de sport (équitation)</div>
+            <div class="card-context" data-fr="SAÉ · S3" data-en="Practical Assignment · S3">SAÉ · S3</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Site web complet pour un club équestre : calendrier dynamique des événements, classements par catégorie, espace téléchargeable (PDF), espace membre sécurisé (connexion + profil), formulaire d'inscription avec validation et insertion en base." data-en="Full website for an equestrian club: dynamic event calendar, category rankings, downloadable documents (PDF), secure member area (login + profile), registration form with validation and database insertion.">Site web complet pour un club équestre : calendrier dynamique des événements, classements par catégorie, espace téléchargeable (PDF), espace membre sécurisé (connexion + profil), formulaire d'inscription avec validation et insertion en base.</span>
+          <ul>
+            <li data-fr="Développement full-stack en équipe avec répartition des modules" data-en="Full-stack team development with module distribution">Développement full-stack en équipe avec répartition des modules</li>
+            <li data-fr="Application Java complémentaire avec interface graphique" data-en="Companion Java application with graphical interface">Application Java complémentaire avec interface graphique</li>
+          </ul>
+        </div>
+        <div class="tags">
+          <span class="tag">HTML/CSS</span><span class="tag">JavaScript</span><span class="tag">PHP</span>
+          <span class="tag">MySQL</span><span class="tag">Java</span>
+        </div>
+        <div class="proof-group">
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">🖼️</span> <span data-fr="Capture — Site équitation" data-en="Screenshot — Equestrian site">Capture — Site équitation</span></summary>
+            <div class="proof-body">
+              <img src="./preuves/equitation.png" alt="Site équitation" onerror="this.parentElement.innerHTML='<p class=proof-missing>Image à ajouter : preuves/equitation.png</p>'">
+            </div>
+          </details>
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">☕</span> <span data-fr="Application Java — Interface de connexion" data-en="Java App — Login interface">Application Java — Interface de connexion</span></summary>
+            <div class="proof-body">
+              <img src="preuves/equitation-java.png" alt="Application Java équitation">
+              <p class="proof-caption" data-fr="Application Java complémentaire : authentification utilisateur avec interface graphique Swing" data-en="Companion Java application: user authentication with Swing graphical interface">Application Java complémentaire : authentification utilisateur avec interface graphique Swing</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- Stage Sakaniat -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🏢</div>
+          <div>
+            <div class="card-title" data-fr="Stage — Projet « Sakaniat » · AREF de l'Oriental" data-en="Internship — &ldquo;Sakaniat&rdquo; Project · AREF de l'Oriental">Stage — Projet « Sakaniat » · AREF de l'Oriental</div>
+            <div class="card-context" data-fr="Stage S4 — Ministère de l'Éducation Nationale (Maroc) · 8 semaines" data-en="S4 Internship — Ministry of National Education (Morocco) · 8 weeks">Stage S4 — Ministère de l'Éducation Nationale (Maroc) · 8 semaines</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Conception et développement d'une plateforme web de gestion des logements administratifs : portail utilisateur responsive, espace d'administration avec gestion des accès, modules de maintenance, numérisation de 5 formulaires réglementaires, structuration complète de la base de données." data-en="Design and development of a web platform for managing administrative housing: responsive user portal, administration space with access management, maintenance modules, digitisation of 5 regulatory forms, complete database structuring.">Conception et développement d'une plateforme web de gestion des logements administratifs : portail utilisateur responsive, espace d'administration avec gestion des accès, modules de maintenance, numérisation de 5 formulaires réglementaires, structuration complète de la base de données.</span>
+          <ul>
+            <li data-fr="Sécurisation des formulaires (hashage, requêtes préparées PDO)" data-en="Form security (hashing, PDO prepared statements)">Sécurisation des formulaires (hashage, requêtes préparées PDO)</li>
+            <li data-fr="Gestion en autonomie, respect d'un cahier des charges réel" data-en="Independent project management, adherence to real specifications">Gestion en autonomie, respect d'un cahier des charges réel</li>
+          </ul>
+        </div>
+        <div class="tags">
+          <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">Bootstrap</span>
+          <span class="tag">JS</span><span class="tag">DOMPDF</span><span class="tag">PDO</span>
+        </div>
+        <div class="proof-group">
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">🖼️</span> <span data-fr="Capture — Plateforme Sakaniat" data-en="Screenshot — Sakaniat platform">Capture — Plateforme Sakaniat</span></summary>
+            <div class="proof-body">
+              <img src="./preuves/sakaniat.png" alt="Sakaniat">
+              <p class="proof-caption" data-fr="Page d'accueil — Sakaniat, gestion de logements administratifs" data-en="Homepage — Sakaniat, administrative housing management">Page d'accueil — Sakaniat, gestion de logements administratifs</p>
+            </div>
+          </details>
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">📊</span> <span data-fr="Diaporama de soutenance" data-en="Defence presentation">Diaporama de soutenance</span></summary>
+            <div class="proof-body">
+              <iframe src="./preuves/soutenance.pdf" title="Soutenance Sakaniat"></iframe>
+            </div>
+          </details>
+        </div>
+      </div>
+
+
+      <!-- Three.js -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🎨</div>
+          <div>
+            <div class="card-title" data-fr="Projet Three.js — Scène 3D interactive" data-en="Three.js Project — Interactive 3D Scene">Projet Three.js — Scène 3D interactive</div>
+            <div class="card-context" data-fr="TP Développement web · S3" data-en="Web Development Lab · S3">TP Développement web · S3</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Recréation d'une image en 3D avec textures dans un contexte web. Gestion de la caméra (zoom, rotation), manipulation de matériaux et textures, intégration d'une scène WebGL dans une page responsive." data-en="Recreation of an image in 3D with textures in a web context. Camera management (zoom, rotation), material and texture manipulation, integration of a WebGL scene in a responsive page.">Recréation d'une image en 3D avec textures dans un contexte web. Gestion de la caméra (zoom, rotation), manipulation de matériaux et textures, intégration d'une scène WebGL dans une page responsive.</span>
+        </div>
+        <div class="tags">
+          <span class="tag">Three.js</span><span class="tag">JavaScript</span><span class="tag">WebGL</span><span class="tag">HTML/CSS</span>
+        </div>
+        <div class="proof-group">
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">🔗</span> <span data-fr="Code source — GitLab Université de Lorraine" data-en="Source code — Université de Lorraine GitLab">Code source — GitLab Université de Lorraine</span></summary>
+            <div class="proof-body">
+              <a class="proof-extlink" href="https://gitlab.univ-lorraine.fr/villard5/webgl25/-/tree/main/MEHIAOUI?ref_type=heads" target="_blank">
+                🔗 gitlab.univ-lorraine.fr — Projet WebGL / Three.js
+              </a>
+              <p class="proof-caption" data-fr="Accès au dépôt GitLab du projet Three.js" data-en="Access to the Three.js project GitLab repository">Accès au dépôt GitLab du projet Three.js</p>
+            </div>
+          </details>
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">🖼️</span> <span data-fr="Capture — Rendu 3D" data-en="Screenshot — 3D render">Capture — Rendu 3D</span></summary>
+            <div class="proof-body">
+              <img src="preuves/threejs.png" alt="Three.js 3D" onerror="this.parentElement.innerHTML='<p class=proof-missing>Image à ajouter : preuves/threejs.png</p>'">
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- Moteur de jeu / RPG -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🎮</div>
+          <div>
+            <div class="card-title" data-fr="Moteur de jeu Java — Environnement 2D" data-en="Java Game Engine — 2D Environment">Moteur de jeu Java — Environnement 2D</div>
+            <div class="card-context" data-fr="Projet Java POO · S1/S2" data-en="Java OOP project · S1/S2">Projet Java POO · S1/S2</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Développement d'un moteur de jeu 2D en Java : gestion des collisions, boucle de jeu, personnage héros et monstres avec machine à états (COLLISION / ATTAQUE / PROMENADE). Architecture orientée objet avec diagramme UML complet." data-en="Development of a 2D game engine in Java: collision management, game loop, hero character and monsters with state machine (COLLISION / ATTACK / ROAM). Object-oriented architecture with complete UML diagram.">Développement d'un moteur de jeu 2D en Java : gestion des collisions, boucle de jeu, personnage héros et monstres avec machine à états (COLLISION / ATTAQUE / PROMENADE). Architecture orientée objet avec diagramme UML complet.</span>
+        </div>
+        <div class="tags">
+          <span class="tag">Java</span><span class="tag">POO</span><span class="tag">Architecture MVC</span><span class="tag">UML</span>
+        </div>
+        <div class="proof-group">
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">🖼️</span> <span data-fr="Capture — Environnement de jeu" data-en="Screenshot — Game environment">Capture — Environnement de jeu</span></summary>
+            <div class="proof-body">
+              <img src="../moteurdejeu-1/doc/fig/img1.png" alt="Moteur de jeu - capture 1">
+            </div>
+          </details>
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">🖼️</span> <span data-fr="Capture — Monstre en action" data-en="Screenshot — Monster in action">Capture — Monstre en action</span></summary>
+            <div class="proof-body">
+              <img src="../moteurdejeu-1/doc/fig/img2.png" alt="Moteur de jeu - capture 2">
+            </div>
+          </details>
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">📐</span> <span data-fr="Diagramme UML — Architecture du projet" data-en="UML Diagram — Project architecture">Diagramme UML — Architecture du projet</span></summary>
+            <div class="proof-body">
+              <img src="../moteurdejeu-1/doc/UML.png" alt="UML Moteur de jeu">
+              <p class="proof-caption" data-fr="Diagramme de classes UML : Objet, ObjetHeros, ObjetMonstre, états COLLISION/ATTAQUE/PROMENADE" data-en="UML class diagram: Object, ObjetHeros, ObjetMonstre, states COLLISION/ATTACK/ROAM">Diagramme de classes UML : Objet, ObjetHeros, ObjetMonstre, états COLLISION/ATTAQUE/PROMENADE</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- Site agence de voyage -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">✈️</div>
+          <div>
+            <div class="card-title" data-fr="Site web — Agence de voyage" data-en="Website — Travel Agency">Site web — Agence de voyage</div>
+            <div class="card-context" data-fr="Projet PHP · S1/S2" data-en="PHP Project · S1/S2">Projet PHP · S1/S2</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Site web dynamique pour une agence de voyage : pages de destinations, système de réservation en ligne, espace admin (gestion arrivées, départs, options, personnes), interface client responsive." data-en="Dynamic website for a travel agency: destination pages, online booking system, admin space (arrivals, departures, options, customers management), responsive client interface.">Site web dynamique pour une agence de voyage : pages de destinations, système de réservation en ligne, espace admin (gestion arrivées, départs, options, personnes), interface client responsive.</span>
+        </div>
+        <div class="tags">
+          <span class="tag">PHP</span><span class="tag">MySQL</span><span class="tag">HTML/CSS</span><span class="tag">Bootstrap</span>
+        </div>
+        <div class="proof-group">
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">🖼️</span> <span data-fr="Capture — Page d'accueil" data-en="Screenshot — Homepage">Capture — Page d'accueil</span></summary>
+            <div class="proof-body">
+              <iframe src="./preuves/travel-agency.pdf" title="Travel Agency">
+              </iframe>
+            </div>
+          </details>
+        </div>
+      </div>
+
+    </div><!-- /cards UE1 -->
+  </section>
+
+  <!-- ══════════ UE2 ══════════ -->
+  <section id="ue2">
+    <div class="section-label" data-fr="Compétence 2" data-en="Competency 2">Compétence 2</div>
+    <h2 class="section-title" data-fr="UE2 — Optimiser des applications informatiques" data-en="UE2 — Optimising Software Applications">UE2 — Optimiser des applications informatiques</h2>
+    <p class="section-desc" data-fr="Analyser la complexité algorithmique, choisir les structures de données les plus efficaces, et appliquer des méthodes formelles (cryptographie, automates, programmation dynamique) pour produire un code performant et robuste." data-en="Analysing algorithmic complexity, choosing the most efficient data structures, and applying formal methods (cryptography, automata, dynamic programming) to produce performant and robust code.">Analyser la complexité algorithmique, choisir les structures de données les plus efficaces, et appliquer des méthodes formelles (cryptographie, automates, programmation dynamique) pour produire un code performant et robuste.</p>
+
+    <div class="cards">
+
+      <!-- Plaques immatriculation -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">👁️</div>
+          <div>
+            <div class="card-title" data-fr="Reconnaissance de plaques d'immatriculation" data-en="Licence Plate Recognition">Reconnaissance de plaques d'immatriculation</div>
+            <div class="card-context" data-fr="Projet vision industrielle · S5/S6" data-en="Industrial vision project · S5/S6">Projet vision industrielle · S5/S6</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Détection et extraction automatique de plaques en temps réel via traitement d'image. Optimisation du pipeline de traitement (segmentation, OCR, filtrage). Chiffrement et stockage sécurisé des données, conformité RGPD." data-en="Automatic real-time licence plate detection and extraction via image processing. Optimisation of the processing pipeline (segmentation, OCR, filtering). Encryption and secure data storage, GDPR compliance.">Détection et extraction automatique de plaques en temps réel via traitement d'image. Optimisation du pipeline de traitement (segmentation, OCR, filtrage). Chiffrement et stockage sécurisé des données, conformité RGPD.</span>
+        </div>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">OpenCV</span><span class="tag">Computer Vision</span>
+          <span class="tag">MySQL</span><span class="tag">Cryptographie</span><span class="tag">RGPD</span>
+        </div>
+        <div class="proof-group">
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">🖼️</span> <span data-fr="Capture — Détection en temps réel" data-en="Screenshot — Real-time detection">Capture — Détection en temps réel</span></summary>
+            <div class="proof-body">
+              <img src="preuves/plaques.svg" alt="Reconnaissance plaques">
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- TP GreyImage -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🖼️</div>
+          <div>
+            <div class="card-title" data-fr="TP — Traitement d'images en niveaux de gris (GreyImage)" data-en="Lab — Greyscale Image Processing (GreyImage)">TP — Traitement d'images en niveaux de gris (GreyImage)</div>
+            <div class="card-context" data-fr="Traitement d'images · S3" data-en="Image Processing · S3">Traitement d'images · S3</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Conception d'une classe Java optimisée pour la manipulation d'images 2D. Choix clé : tableau 1D linéarisé plutôt que 2D pour des accès mémoire plus rapides. Implémentation de filtres (négatif, seuillage, troncature), lecture/écriture PGM, tests unitaires complets." data-en="Design of an optimised Java class for 2D image manipulation. Key choice: linearised 1D array instead of 2D for faster memory access. Filter implementation (negative, threshold, truncation), PGM read/write, comprehensive unit tests.">Conception d'une classe Java optimisée pour la manipulation d'images 2D. Choix clé : tableau 1D linéarisé plutôt que 2D pour des accès mémoire plus rapides. Implémentation de filtres (négatif, seuillage, troncature), lecture/écriture PGM, tests unitaires complets.</span>
+        </div>
+        <div class="tags">
+          <span class="tag">Java</span><span class="tag">Optimisation mémoire</span>
+          <span class="tag">Tests unitaires</span><span class="tag">PGM</span>
+        </div>
+        <div class="proof-group">
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">🖼️</span> <span data-fr="Capture — Code et résultat visuel" data-en="Screenshot — Code and visual result">Capture — Code et résultat visuel</span></summary>
+            <div class="proof-body">
+              <img src="preuves/greyimage.svg" alt="GreyImage">
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- MinMax Morpion -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">♟️</div>
+          <div>
+            <div class="card-title" data-fr="TP — Jeu du Morpion avec IA MinMax" data-en="Lab — Noughts & Crosses with MinMax AI">TP — Jeu du Morpion avec IA MinMax</div>
+            <div class="card-context" data-fr="Développement efficace · S3" data-en="Efficient Development · S3">Développement efficace · S3</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Implémentation d'une IA de jeu par exploration récursive de l'arbre des coups (algorithme MinMax complet). Gestion propre de la mémoire à chaque récursion, score optimal calculé pour chaque état de jeu." data-en="Implementation of a game AI by recursive exploration of the move tree (full MinMax algorithm). Clean memory management at each recursion, optimal score calculated for each game state.">Implémentation d'une IA de jeu par exploration récursive de l'arbre des coups (algorithme MinMax complet). Gestion propre de la mémoire à chaque récursion, score optimal calculé pour chaque état de jeu.</span>
+        </div>
+        <div class="tags">
+          <span class="tag">Java</span><span class="tag">Algorithme MinMax</span>
+          <span class="tag">Récursivité</span><span class="tag">Arbres de décision</span>
+        </div>
+        <div class="proof-group">
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">🖼️</span> <span data-fr="Capture — Implémentation MinMax" data-en="Screenshot — MinMax implementation">Capture — Implémentation MinMax</span></summary>
+            <div class="proof-body">
+              <img src="preuves/morpion.svg" alt="Morpion MinMax">
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- SAÉ RSA/Wiener -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🔑</div>
+          <div>
+            <div class="card-title" data-fr="SAÉ — Cryptanalyse RSA (méthode de Wiener)" data-en="Assignment — RSA Cryptanalysis (Wiener's Method)">SAÉ — Cryptanalyse RSA (méthode de Wiener)</div>
+            <div class="card-context" data-fr="Cryptographie & sécurité · S3" data-en="Cryptography & Security · S3">Cryptographie & sécurité · S3</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Attaque d'une implémentation RSA vulnérable par fractions continues. Calcul des convergents pour détecter une petite clé privée d, décomposition de n en facteurs premiers, déchiffrement du message. Script Python automatisant l'ensemble du processus." data-en="Attack on a vulnerable RSA implementation using continued fractions. Computation of convergents to detect a small private key d, factorisation of n, message decryption. Python script automating the full process.">Attaque d'une implémentation RSA vulnérable par fractions continues. Calcul des convergents pour détecter une petite clé privée d, décomposition de n en facteurs premiers, déchiffrement du message. Script Python automatisant l'ensemble du processus.</span>
+        </div>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">Fractions continues</span>
+          <span class="tag">RSA</span><span class="tag">Cryptanalyse</span>
+        </div>
+        <div class="proof-group">
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">🔢</span> <span data-fr="Développement en fraction continue — c/n" data-en="Continued fraction expansion — c/n">Développement en fraction continue — c/n</span></summary>
+            <div class="proof-body">
+              <img src="preuves/rsa-wiener-fractions.png" alt="Fraction continue RSA" onerror="this.parentElement.innerHTML='<p class=proof-missing>Image à ajouter : preuves/rsa-wiener-fractions.png</p>'">
+              <p class="proof-caption" data-fr="Développement de c/n = 734789/1226923 en fraction continue" data-en="Continued fraction expansion of c/n = 734789/1226923">Développement de c/n = 734789/1226923 en fraction continue</p>
+            </div>
+          </details>
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">🐍</span> <span data-fr="Script Python — convergents et clé privée trouvée" data-en="Python script — convergents and private key found">Script Python — convergents et clé privée trouvée</span></summary>
+            <div class="proof-body">
+              <img src="preuves/rsa-wiener-python.png" alt="RSA Wiener Python" onerror="this.parentElement.innerHTML='<p class=proof-missing>Image à ajouter : preuves/rsa-wiener-python.png</p>'">
+              <p class="proof-caption" data-fr="Calcul des convergents — clé privée d retrouvée automatiquement" data-en="Computing convergents — private key d automatically recovered">Calcul des convergents — clé privée d retrouvée automatiquement</p>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- Automates -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🔄</div>
+          <div>
+            <div class="card-title" data-fr="TD/TP — Automates finis et minimisation (Nerode)" data-en="Lab — Finite Automata and Minimisation (Nerode)">TD/TP — Automates finis et minimisation (Nerode)</div>
+            <div class="card-context" data-fr="Automates & langages · S4" data-en="Automata & Languages · S4">Automates & langages · S4</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Conception et simplification d'automates à partir de tables de transitions. Application de la méthode de Nerode pour calculer les classes d'équivalence, supprimer les états inaccessibles et produire l'automate minimal — optimisation directement applicable à l'analyse lexicale et aux moteurs regex." data-en="Design and simplification of automata from transition tables. Application of Nerode's method to compute equivalence classes, remove inaccessible states and produce the minimal automaton — directly applicable to lexical analysis and regex engines.">Conception et simplification d'automates à partir de tables de transitions. Application de la méthode de Nerode pour calculer les classes d'équivalence, supprimer les états inaccessibles et produire l'automate minimal — optimisation directement applicable à l'analyse lexicale et aux moteurs regex.</span>
+        </div>
+        <div class="tags">
+          <span class="tag">Automates finis</span><span class="tag">Méthode de Nerode</span>
+          <span class="tag">Langages formels</span><span class="tag">Regex</span>
+        </div>
+        <div class="proof-group">
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">🖼️</span> <span data-fr="Capture — Travaux d'automates" data-en="Screenshot — Automata work">Capture — Travaux d'automates</span></summary>
+            <div class="proof-body">
+              <img src="preuves/automates.svg" alt="Automates Nerode">
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- CI/CD + Dashboard -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">📊</div>
+          <div>
+            <div class="card-title" data-fr="CI/CD GitLab & Tableaux de bord analytiques" data-en="GitLab CI/CD & Analytics Dashboards">CI/CD GitLab & Tableaux de bord analytiques</div>
+            <div class="card-context" data-fr="Automatisation & data · S5/S6" data-en="Automation & data · S5/S6">Automatisation & data · S5/S6</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <ul>
+            <li data-fr="Pipeline CI/CD complet : tests unitaires automatisés, vérification qualité, artefacts, déclenchement conditionnel, MySQL via Docker" data-en="Full CI/CD pipeline: automated unit tests, quality checks, artefacts, conditional triggering, MySQL via Docker">Pipeline CI/CD complet : tests unitaires automatisés, vérification qualité, artefacts, déclenchement conditionnel, MySQL via Docker</li>
+            <li data-fr="Dashboards analytiques (Netflix, immobilier) : nettoyage, structuration, visualisations interactives et reporting avancé" data-en="Analytics dashboards (Netflix, real estate): cleaning, structuring, interactive visualisations and advanced reporting">Dashboards analytiques (Netflix, immobilier) : nettoyage, structuration, visualisations interactives et reporting avancé</li>
+          </ul>
+        </div>
+        <div class="tags">
+          <span class="tag">GitLab CI/CD</span><span class="tag">Docker</span>
+          <span class="tag">Power BI</span><span class="tag">SQL</span>
+        </div>
+        <div class="proof-group">
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">🖼️</span> <span data-fr="Capture — Dashboard Netflix · Power BI" data-en="Screenshot — Netflix Dashboard · Power BI">Capture — Dashboard Netflix · Power BI</span></summary>
+            <div class="proof-body">
+              <img src="./preuves/Capture d'écran 2026-04-03 023615.png" alt="Power BI Netflix Dashboard">
+              <p class="proof-caption" data-fr="Dashboard analytique Netflix — 8803 titres, genres, pays, ratings" data-en="Netflix analytics dashboard — 8803 titles, genres, countries, ratings">Dashboard analytique Netflix — 8803 titres, genres, pays, ratings</p>
+            </div>
+          </details>
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">🖼️</span> <span data-fr="Capture — Pipeline CI/CD GitLab" data-en="Screenshot — GitLab CI/CD pipeline">Capture — Pipeline CI/CD GitLab</span></summary>
+            <div class="proof-body">
+              <img src="preuves/cicd.svg" alt="CI/CD Pipeline GitLab">
+            </div>
+          </details>
+        </div>
+      </div>
+
+    </div><!-- /cards UE2 -->
+  </section>
+
+  <!-- ══════════ UE6 ══════════ -->
+  <section id="ue6">
+    <div class="section-label" data-fr="Compétence 6" data-en="Competency 6">Compétence 6</div>
+    <h2 class="section-title" data-fr="UE6 — Travailler dans une équipe informatique" data-en="UE6 — Working in an IT Team">UE6 — Travailler dans une équipe informatique</h2>
+    <p class="section-desc" data-fr="Intégrer un collectif professionnel, communiquer à l'écrit et à l'oral (en français et en anglais), adopter les bonnes pratiques du travail en équipe et de la gestion de projet, et valoriser ses compétences dans un contexte réel." data-en="Joining a professional team, communicating in writing and orally (in French and English), adopting best practices for teamwork and project management, and showcasing skills in a real-world context.">Intégrer un collectif professionnel, communiquer à l'écrit et à l'oral (en français et en anglais), adopter les bonnes pratiques du travail en équipe et de la gestion de projet, et valoriser ses compétences dans un contexte réel.</p>
+
+    <div class="cards">
+
+      <!-- Stage AREF -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🏛️</div>
+          <div>
+            <div class="card-title" data-fr="Stage — AREF de l'Oriental · Ministère de l'Éducation Nationale" data-en="Internship — AREF de l'Oriental · Ministry of National Education">Stage — AREF de l'Oriental · Ministère de l'Éducation Nationale</div>
+            <div class="card-context" data-fr="Stage S4 — 8 semaines · Maroc" data-en="S4 Internship — 8 weeks · Morocco">Stage S4 — 8 semaines · Maroc</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Intégration dans une équipe institutionnelle pour un projet de transformation numérique. Communication professionnelle avec les encadrants, respect des échéances, adaptation à un cahier des charges issu du terrain. Présentation de soutenance en autonomie." data-en="Integration into an institutional team for a digital transformation project. Professional communication with supervisors, meeting deadlines, adapting to field-derived specifications. Independent presentation of internship defence.">Intégration dans une équipe institutionnelle pour un projet de transformation numérique. Communication professionnelle avec les encadrants, respect des échéances, adaptation à un cahier des charges issu du terrain. Présentation de soutenance en autonomie.</span>
+        </div>
+        <div class="tags">
+          <span class="tag" data-fr="Gestion de projet" data-en="Project management">Gestion de projet</span>
+          <span class="tag" data-fr="Communication pro" data-en="Professional communication">Communication pro</span>
+          <span class="tag" data-fr="Autonomie" data-en="Autonomy">Autonomie</span>
+        </div>
+        <div class="proof-group">
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">🖼️</span> <span data-fr="Capture — Plateforme Sakaniat" data-en="Screenshot — Sakaniat platform">Capture — Plateforme Sakaniat</span></summary>
+            <div class="proof-body">
+              <img src="./preuves/sakaniat.png" alt="Sakaniat">
+            </div>
+          </details>
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">📊</span> <span data-fr="Diaporama de soutenance de stage" data-en="Internship defence presentation">Diaporama de soutenance de stage</span></summary>
+            <div class="proof-body">
+              <iframe src="./preuves/soutenance.pdf" title="Soutenance AREF"></iframe>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- SAÉ Audit patinage -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🔍</div>
+          <div>
+            <div class="card-title" data-fr="SAÉ 4.01 — Audit & amélioration d'une application web (EN)" data-en="Assignment 4.01 — Web Application Audit & Improvement (EN)">SAÉ 4.01 — Audit & amélioration d'une application web (EN)</div>
+            <div class="card-context" data-fr="Projet d'équipe · S4 · Rapport technique en anglais" data-en="Team project · S4 · Technical report in English">Projet d'équipe · S4 · Rapport technique en anglais</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Reprise d'un site web (club de patinage) développé par un autre groupe. Audit complet, correction des failles de sécurité (injections SQL, gestion de sessions, erreurs sensibles), réécriture en PDO, Dockerisation pour déploiement reproductible, tests et rapport technique rédigé en anglais." data-en="Taking over a website (skating club) developed by another group. Full audit, fixing security flaws (SQL injections, session management, sensitive error display), rewriting in PDO, Dockerisation for reproducible deployment, tests and technical report written in English.">Reprise d'un site web (club de patinage) développé par un autre groupe. Audit complet, correction des failles de sécurité (injections SQL, gestion de sessions, erreurs sensibles), réécriture en PDO, Dockerisation pour déploiement reproductible, tests et rapport technique rédigé en anglais.</span>
+        </div>
+        <div class="tags">
+          <span class="tag">PHP / PDO</span><span class="tag">Docker</span>
+          <span class="tag">Sécurité web</span><span class="tag">Anglais technique</span><span class="tag">Travail d'équipe</span>
+        </div>
+        <div class="proof-group">
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">📄</span> <span data-fr="Compte-rendu SAÉ 4 — rédigé en anglais" data-en="Assignment 4 report — written in English">Compte-rendu SAÉ 4 — rédigé en anglais</span></summary>
+            <div class="proof-body">
+              <iframe src="./preuves/CompteRenduSAE4Anglais______BUT informatique 2ème année (1) (1).pdf" title="Compte-rendu SAÉ 4 anglais"></iframe>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- DNS -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🌐</div>
+          <div>
+            <div class="card-title" data-fr="Présentation technique — Le DNS : fonctionnement et cybersécurité" data-en="Technical Presentation — DNS: how it works and cybersecurity">Présentation technique — Le DNS : fonctionnement et cybersécurité</div>
+            <div class="card-context" data-fr="Communication & vulgarisation · S3" data-en="Communication & popularisation · S3">Communication & vulgarisation · S3</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Présentation orale et visuelle sur le protocole DNS : fonctionnement d'une requête, failles natives (absence de chiffrement), attaques (spoofing, DDoS par amplification, DNS tunneling) et solutions (DNSSEC, DoH, filtrage)." data-en="Oral and visual presentation on the DNS protocol: request flow, native flaws (lack of encryption), attacks (spoofing, amplification DDoS, DNS tunneling) and solutions (DNSSEC, DoH, filtering).">Présentation orale et visuelle sur le protocole DNS : fonctionnement d'une requête, failles natives (absence de chiffrement), attaques (spoofing, DDoS par amplification, DNS tunneling) et solutions (DNSSEC, DoH, filtrage).</span>
+        </div>
+        <div class="tags">
+          <span class="tag">DNS / Réseaux</span><span class="tag">Cybersécurité</span>
+          <span class="tag" data-fr="Communication orale" data-en="Oral communication">Communication orale</span>
+          <span class="tag">DNSSEC / DoH</span>
+        </div>
+        <div class="proof-group">
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">📊</span> <span data-fr="Diaporama — DNS : fonctionnement & cybersécurité" data-en="Slides — DNS: how it works & cybersecurity">Diaporama — DNS : fonctionnement & cybersécurité</span></summary>
+            <div class="proof-body">
+              <iframe src="./preuves/dns.pdf" title="Présentation DNS"></iframe>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- Business Plan Nutrï -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🥗</div>
+          <div>
+            <div class="card-title">Nutrï — Business Plan · R6.01</div>
+            <div class="card-context" data-fr="Projet entrepreneurial en binôme · S6" data-en="Entrepreneurial project in pairs · S6">Projet entrepreneurial en binôme · S6</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Conception complète d'un business plan pour Nutrï, un concept de restauration rapide spécialisé dans les repas sains et riches en protéines. Étude de marché, analyse de la concurrence, stratégie de positionnement, projection financière (CA ~160 000 €/an, seuil de rentabilité ~92 000 €). Projet mené en binôme avec répartition des rôles : gestion opérationnelle et marketing/communication." data-en="Full business plan for Nutrï, a fast-food concept specialised in healthy, protein-rich meals. Market research, competitor analysis, positioning strategy, financial projection (revenue ~€160k/year, break-even ~€92k). Pair project with defined roles: operations management and marketing/communication.">Conception complète d'un business plan pour Nutrï, un concept de restauration rapide spécialisé dans les repas sains et riches en protéines. Étude de marché, analyse de la concurrence, stratégie de positionnement, projection financière (CA ~160 000 €/an, seuil de rentabilité ~92 000 €). Projet mené en binôme avec répartition des rôles : gestion opérationnelle et marketing/communication.</span>
+        </div>
+        <div class="tags">
+          <span class="tag" data-fr="Travail en équipe" data-en="Teamwork">Travail en équipe</span>
+          <span class="tag" data-fr="Entrepreneuriat" data-en="Entrepreneurship">Entrepreneuriat</span>
+          <span class="tag" data-fr="Étude de marché" data-en="Market research">Étude de marché</span>
+          <span class="tag" data-fr="Analyse financière" data-en="Financial analysis">Analyse financière</span>
+          <span class="tag">Marketing</span>
+        </div>
+        <div class="proof-group">
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">📄</span> <span data-fr="Business Plan complet — Nutrï" data-en="Full Business Plan — Nutrï">Business Plan complet — Nutrï</span></summary>
+            <div class="proof-body">
+              <iframe src="business-plan.pdf" title="Business Plan Nutrï" style="width:100%;height:600px;border:1px solid var(--border);border-radius:6px;"></iframe>
+            </div>
+          </details>
+        </div>
+      </div>
+
+      <!-- Stage EtudiantProConnect -->
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🚀</div>
+          <div>
+            <div class="card-title" data-fr="Stage — EtudiantProConnect · Ingénieure Back-End" data-en="Internship — EtudiantProConnect · Back-End Engineer">Stage — EtudiantProConnect · Ingénieure Back-End</div>
+            <div class="card-context" data-fr="Stage S6 — Mai à Août 2026 · En cours" data-en="S6 Internship — May to August 2026 · In progress">Stage S6 — Mai à Août 2026 · <em>En cours</em></div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Développement d'un microservice REST sécurisé en production pour une plateforme étudiante (500+ utilisateurs). JWT, RBAC, tests unitaires et d'intégration. Intégration dans une équipe produit en contexte startup." data-en="Development of a secure REST microservice in production for a student platform (500+ users). JWT, RBAC, unit and integration tests. Integration into a product team in a startup context.">Développement d'un microservice REST sécurisé en production pour une plateforme étudiante (500+ utilisateurs). JWT, RBAC, tests unitaires et d'intégration. Intégration dans une équipe produit en contexte startup.</span>
+        </div>
+        <div class="tags">
+          <span class="tag">Node.js</span><span class="tag">REST API</span><span class="tag">JWT</span>
+          <span class="tag">AppSec</span><span class="tag" data-fr="Travail en équipe" data-en="Teamwork">Travail en équipe</span>
+        </div>
+      </div>
+
+    </div><!-- /cards UE6 -->
+  </section>
+
+  <!-- ══════════ PARCOURS ══════════ -->
+  <section id="parcours">
+    <div class="section-label" data-fr="Trajectoire" data-en="Journey">Trajectoire</div>
+    <h2 class="section-title" data-fr="Formation & Expériences" data-en="Education & Experience">Formation & Expériences</h2>
+    <p class="section-desc" data-fr="Parcours en trois ans, entre formation académique et immersions professionnelles." data-en="A three-year journey combining academic training and professional immersion.">Parcours en trois ans, entre formation académique et immersions professionnelles.</p>
+    <div class="timeline">
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date" data-fr="Mai – Août 2026" data-en="May – August 2026">Mai – Août 2026</div>
+        <div class="tl-title" data-fr="Stagiaire Ingénieure Back-End — EtudiantProConnect" data-en="Back-End Engineering Intern — EtudiantProConnect">Stagiaire Ingénieure Back-End — EtudiantProConnect</div>
+        <div class="tl-org" data-fr="Startup EdTech · Stage S6" data-en="EdTech startup · S6 Internship">Startup EdTech · Stage S6</div>
+        <div class="tl-desc" data-fr="Microservice REST sécurisé en production — JWT, RBAC, tests unitaires et d'intégration." data-en="Secure REST microservice in production — JWT, RBAC, unit and integration tests.">Microservice REST sécurisé en production — JWT, RBAC, tests unitaires et d'intégration.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date">2023 – 2026</div>
+        <div class="tl-title" data-fr="BUT Informatique — Parcours Réalisation d'Applications" data-en="BSc Computer Science — Software Development Track">BUT Informatique — Parcours Réalisation d'Applications</div>
+        <div class="tl-org">Université de Lorraine</div>
+        <div class="tl-desc" data-fr="Formation développement logiciel, systèmes, réseaux, cybersécurité et automatisation." data-en="Training in software development, systems, networks, cybersecurity and automation.">Formation développement logiciel, systèmes, réseaux, cybersécurité et automatisation.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date" data-fr="Jan. – Avr. 2025" data-en="Jan. – Apr. 2025">Jan. – Avr. 2025</div>
+        <div class="tl-title" data-fr="Stagiaire Développeuse Web — AREF de l'Oriental" data-en="Web Developer Intern — AREF de l'Oriental">Stagiaire Développeuse Web — AREF de l'Oriental</div>
+        <div class="tl-org" data-fr="Ministère de l'Éducation Nationale · Maroc · Stage S4" data-en="Ministry of National Education · Morocco · S4 Internship">Ministère de l'Éducation Nationale · Maroc · Stage S4</div>
+        <div class="tl-desc" data-fr="Plateforme de gestion de logements administratifs — PHP, MySQL, sécurité applicative." data-en="Administrative housing management platform — PHP, MySQL, application security.">Plateforme de gestion de logements administratifs — PHP, MySQL, sécurité applicative.</div>
+      </div>
+      <div class="tl-item">
+        <div class="tl-dot"></div>
+        <div class="tl-date" data-fr="Dès 2026" data-en="From 2026">Dès 2026</div>
+        <div class="tl-title" data-fr="Diplôme d'Ingénieure — Spécialité Cybersécurité" data-en="Engineering Degree — Cybersecurity Specialisation">Diplôme d'Ingénieure — Spécialité Cybersécurité</div>
+        <div class="tl-org">CNAM Saint-Dié-des-Vosges</div>
+        <div class="tl-desc" data-fr="Formation d'ingénieure en alternance, spécialisée cybersécurité." data-en="Work-study engineering degree, specialising in cybersecurity.">Formation d'ingénieure en alternance, spécialisée cybersécurité.</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ══════════ PRÉSENCE EN LIGNE ══════════ -->
+  <section id="presence">
+    <div class="section-label" data-fr="Présence en ligne" data-en="Online Presence">Présence en ligne</div>
+    <h2 class="section-title" data-fr="Portfolio & Projets publics" data-en="Portfolio & Public Projects">Portfolio & Projets publics</h2>
+    <p class="section-desc" data-fr="Mon portfolio professionnel regroupe mes projets récents, ma stack technique et mes expériences — accessible en ligne et maintenu en continu." data-en="My professional portfolio brings together my recent projects, technical stack and experience — accessible online and continuously maintained.">Mon portfolio professionnel regroupe mes projets récents, ma stack technique et mes expériences — accessible en ligne et maintenu en continu.</p>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon">🌐</div>
+          <div>
+            <div class="card-title">merimia.github.io</div>
+            <div class="card-context" data-fr="Portfolio professionnel — développement & cybersécurité" data-en="Professional portfolio — development & cybersecurity">Portfolio professionnel — développement & cybersécurité</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Site personnel présentant l'ensemble de mes projets, ma stack technique, mes expériences et mes pratiques en CTF et cybersécurité. Bilingue FR/EN, déployé sur GitHub Pages." data-en="Personal site presenting all my projects, technical stack, experiences and CTF / cybersecurity practice. Bilingual FR/EN, deployed on GitHub Pages.">Site personnel présentant l'ensemble de mes projets, ma stack technique, mes expériences et mes pratiques en CTF et cybersécurité. Bilingue FR/EN, déployé sur GitHub Pages.</span>
+        </div>
+        <div class="tags">
+          <span class="tag">GitHub Pages</span><span class="tag">HTML/CSS/JS</span><span class="tag" data-fr="Bilingue" data-en="Bilingual">Bilingue</span>
+        </div>
+        <div class="proof-group">
+          <details class="proof">
+            <summary><span class="proof-arrow">▶</span><span class="proof-icon">👁️</span> <span data-fr="Aperçu du site en direct" data-en="Live site preview">Aperçu du site en direct</span></summary>
+            <div class="proof-body" style="padding: 0;">
+              <iframe
+                src="https://merimia.github.io/"
+                title="merimia.github.io"
+                style="width:100%; height:600px; border:none; border-radius:0 0 6px 6px;"
+                loading="lazy"
+              ></iframe>
+            </div>
+          </details>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════ STACK ══════════ -->
+  <section id="stack">
+    <div class="section-label" data-fr="Compétences techniques" data-en="Technical Skills">Compétences techniques</div>
+    <h2 class="section-title" data-fr="Stack & Outils" data-en="Stack & Tools">Stack & Outils</h2>
+    <p class="section-desc" data-fr="Langages, frameworks et environnements mobilisés au fil des trois années de formation." data-en="Languages, frameworks and environments used throughout three years of training.">Langages, frameworks et environnements mobilisés au fil des trois années de formation.</p>
+    <div class="skills-grid">
+      <div class="skill-card"><div class="skill-cat" data-fr="Langages" data-en="Languages">Langages</div><div class="skill-list">Python · Java · C · C# · PHP<br>JavaScript · Swift · SQL</div></div>
+      <div class="skill-card"><div class="skill-cat" data-fr="Web & Frameworks" data-en="Web & Frameworks">Web & Frameworks</div><div class="skill-list">Node.js · Angular · REST API<br>HTML/CSS · Three.js · Bootstrap</div></div>
+      <div class="skill-card"><div class="skill-cat" data-fr="Systèmes & DevOps" data-en="Systems & DevOps">Systèmes & DevOps</div><div class="skill-list">Linux · Git · GitLab CI/CD<br>Docker · Virtualisation</div></div>
+      <div class="skill-card"><div class="skill-cat" data-fr="Mobile & Vision" data-en="Mobile & Vision">Mobile & Vision</div><div class="skill-list">Android Studio · Xcode / Swift<br>OpenCV · Unity · C#</div></div>
+      <div class="skill-card"><div class="skill-cat" data-fr="Cybersécurité" data-en="Cybersecurity">Cybersécurité</div><div class="skill-list">JWT · OWASP · PDO / AppSec<br>Cryptographie · CTF · RGPD</div></div>
+      <div class="skill-card"><div class="skill-cat" data-fr="Données & Analyse" data-en="Data & Analysis">Données & Analyse</div><div class="skill-list">MySQL · MariaDB · Power BI<br>SQL Analytics · Reporting</div></div>
+    </div>
+  </section>
+
+
+  <!-- ══════════ APPRENTISSAGES ══════════ -->
+  <section id="apprentissages">
+    <div class="section-label" data-fr="Ce que ces trois ans m'ont apporté" data-en="What these three years taught me">Ce que ces trois ans m'ont apporté</div>
+    <h2 class="section-title" data-fr="Apprentissages" data-en="Learnings">Apprentissages</h2>
+    <p class="section-desc" data-fr="Au-delà des langages et des outils, le BUT m'a appris à penser, à collaborer et à me dépasser." data-en="Beyond languages and tools, the degree taught me to think, collaborate and push my limits.">Au-delà des langages et des outils, le BUT m'a appris à penser, à collaborer et à me dépasser.</p>
+
+    <div class="cards">
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon"></div>
+          <div>
+            <div class="card-title" data-fr="Apprendre à apprendre" data-en="Learning how to learn">Apprendre à apprendre</div>
+            <div class="card-context" data-fr="Méthode & rigueur" data-en="Method & rigour">Méthode & rigueur</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Le BUT m'a confrontée à des domaines que je ne connaissais pas : réseaux, systèmes, algorithmique, cryptographie, et m'a obligée à construire mes compétences depuis zéro, régulièrement. J'ai appris à lire de la documentation, à décomposer un problème complexe, à ne pas me décourager face à l'incompréhension. C'est peut-être la compétence la plus précieuse : savoir que je peux apprendre n'importe quoi si je m'en donne les moyens." data-en="The degree confronted me with domains I knew nothing about: networks, systems, algorithms, cryptography, and forced me to build skills from scratch, repeatedly. I learned to read documentation, break down complex problems, and not be discouraged by confusion. That might be the most valuable skill of all: knowing I can learn anything if I commit to it.">Le BUT m'a confrontée à des domaines que je ne connaissais pas : réseaux, systèmes, algorithmique, cryptographie, et m'a obligée à construire mes compétences depuis zéro, régulièrement. J'ai appris à lire de la documentation, à décomposer un problème complexe, à ne pas me décourager face à l'incompréhension. C'est peut-être la compétence la plus précieuse : savoir que je peux apprendre n'importe quoi si je m'en donne les moyens.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon"></div>
+          <div>
+            <div class="card-title" data-fr="Travailler avec les autres" data-en="Working with others">Travailler avec les autres</div>
+            <div class="card-context" data-fr="Collaboration & communication" data-en="Collaboration & communication">Collaboration & communication</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Les SAE en groupe m'ont appris que le code n'est pas solitaire. Travailler avec des personnes qui ont des façons de penser différentes des miennes, trouver un consensus sur une architecture, expliquer clairement une idée à quelqu'un qui ne la voit pas encore, tout ça demande autant de compétence que de coder. J'ai aussi appris à recevoir des retours critiques sans le prendre personnellement, et à en donner honnêtement." data-en="Group projects taught me that code is not a solitary activity. Working with people who think differently, finding consensus on an architecture, clearly explaining an idea to someone who doesn't see it yet, all of that requires as much skill as coding. I also learned to receive critical feedback without taking it personally, and to give it honestly.">Les SAE en groupe m'ont appris que le code n'est pas solitaire. Travailler avec des personnes qui ont des façons de penser différentes des miennes, trouver un consensus sur une architecture, expliquer clairement une idée à quelqu'un qui ne la voit pas encore, tout ça demande autant de compétence que de coder. J'ai aussi appris à recevoir des retours critiques sans le prendre personnellement, et à en donner honnêtement.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon"></div>
+          <div>
+            <div class="card-title" data-fr="Tenir face à la pression" data-en="Holding up under pressure">Tenir face à la pression</div>
+            <div class="card-context" data-fr="Résilience & gestion du stress" data-en="Resilience & stress management">Résilience & gestion du stress</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Rendre un projet la nuit avant la deadline, gérer plusieurs SAE en parallèle, préparer une soutenance tout en continuant le développement : le BUT entraîne à fonctionner sous pression. J'ai appris à prioriser, à savoir quand aller dormir et quand continuer, à ne pas laisser le perfectionnisme bloquer la livraison. Ces réflexes me servent tous les jours en stage." data-en="Submitting a project the night before the deadline, managing several projects in parallel, preparing a defence while still coding: the degree trains you to function under pressure. I learned to prioritise, to know when to sleep and when to keep going, and not to let perfectionism block delivery. These reflexes serve me every day during my internship.">Rendre un projet la nuit avant la deadline, gérer plusieurs SAE en parallèle, préparer une soutenance tout en continuant le développement : le BUT entraîne à fonctionner sous pression. J'ai appris à prioriser, à savoir quand aller dormir et quand continuer, à ne pas laisser le perfectionnisme bloquer la livraison. Ces réflexes me servent tous les jours en stage.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon"></div>
+          <div>
+            <div class="card-title" data-fr="Grandir loin de chez soi" data-en="Growing up away from home">Grandir loin de chez soi</div>
+            <div class="card-context" data-fr="Vie sociale & autonomie" data-en="Social life & independence">Vie sociale & autonomie</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="Venir étudier en France depuis le Maroc, c'est aussi apprendre à vivre autrement : gérer son quotidien, construire un réseau depuis zéro, s'adapter à une nouvelle culture tout en restant soi-même. Ces trois ans m'ont rendue plus autonome, plus à l'aise dans l'inconfort, et m'ont donné confiance dans ma capacité à m'intégrer et à créer des liens partout où je vais." data-en="Coming to study in France from Morocco also means learning to live differently: managing day-to-day life, building a network from scratch, adapting to a new culture while staying true to yourself. These three years made me more independent, more comfortable with discomfort, and gave me confidence in my ability to integrate and build connections wherever I go.">Venir étudier en France depuis le Maroc, c'est aussi apprendre à vivre autrement : gérer son quotidien, construire un réseau depuis zéro, s'adapter à une nouvelle culture tout en restant soi-même. Ces trois ans m'ont rendue plus autonome, plus à l'aise dans l'inconfort, et m'ont donné confiance dans ma capacité à m'intégrer et à créer des liens partout où je vais.</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <div class="card-header">
+          <div class="card-icon"></div>
+          <div>
+            <div class="card-title" data-fr="Trouver ma voie" data-en="Finding my path">Trouver ma voie</div>
+            <div class="card-context" data-fr="Orientation & projet professionnel" data-en="Direction & professional project">Orientation & projet professionnel</div>
+          </div>
+        </div>
+        <div class="card-body">
+          <span data-fr="En S1, je ne savais pas encore exactement ce que je voulais faire. Les cours de cybersécurité, les TP de cryptographie, les projets sur la sécurité applicative ont allumé quelque chose. Aujourd'hui je sais : je veux travailler dans la protection des systèmes et des données. Le BUT n'a pas seulement formé une développeuse, il m'a aidée à me construire un projet de vie." data-en="In the first semester, I did not yet know exactly what I wanted to do. Cybersecurity courses, cryptography labs, and application security projects lit something up. Today I know: I want to work in protecting systems and data. The degree did not just train a developer, it helped me build a life project.">En S1, je ne savais pas encore exactement ce que je voulais faire. Les cours de cybersécurité, les TP de cryptographie, les projets sur la sécurité applicative ont allumé quelque chose. Aujourd'hui je sais : je veux travailler dans la protection des systèmes et des données. Le BUT n'a pas seulement formé une développeuse, il m'a aidée à me construire un projet de vie.</span>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ══════════ REMERCIEMENTS ══════════ -->
+  <section id="remerciements" style="background:linear-gradient(135deg,#eff6ff 0%,#f8fafc 60%,#faf5ff 100%);border-radius:20px;padding:3rem 2rem;margin-top:2rem;">
+    <div class="section-label" data-fr="Avec toute ma gratitude" data-en="With all my gratitude">Avec toute ma gratitude</div>
+    <h2 class="section-title" data-fr="Remerciements" data-en="Acknowledgements">Remerciements</h2>
+
+    <div style="max-width:720px;margin:0 auto;display:flex;flex-direction:column;gap:1.6rem;font-size:.97rem;line-height:1.8;color:#374151;">
+
+      <p data-fr="Ce portfolio est le reflet de trois années d'efforts, mais aussi de trois années d'accompagnement. Il ne serait pas ce qu'il est sans les personnes qui ont rendu ce parcours possible, et je tenais à le dire clairement, ici, à la fin." data-en="This portfolio reflects three years of effort, but also three years of support. It would not be what it is without the people who made this journey possible, and I wanted to say so clearly, here, at the end.">Ce portfolio est le reflet de trois années d'efforts, mais aussi de trois années d'accompagnement. Il ne serait pas ce qu'il est sans les personnes qui ont rendu ce parcours possible, et je tenais à le dire clairement, ici, à la fin.</p>
+
+      <div style="border-left:3px solid #2563EB;padding-left:1.2rem;">
+        <p style="font-weight:600;color:#1e3a8a;margin-bottom:.4rem;" data-fr="À tous mes professeurs" data-en="To all my professors">À tous mes professeurs</p>
+        <p data-fr="Merci pour votre patience, votre disponibilité et votre engagement. Vous avez su rendre accessibles des notions que je trouvais intimidantes, et vous avez cru en nous même dans les moments où on doutait. Chaque cours, chaque correction, chaque retour après une soutenance a compté. Ce que vous m'avez transmis ne s'arrête pas aux examens, ça reste." data-en="Thank you for your patience, availability and commitment. You made intimidating concepts accessible, and you believed in us even when we doubted ourselves. Every class, every correction, every piece of feedback after a defence mattered. What you passed on to me does not stop at exams, it stays.">Merci pour votre patience, votre disponibilité et votre engagement. Vous avez su rendre accessibles des notions que je trouvais intimidantes, et vous avez cru en nous même dans les moments où on doutait. Chaque cours, chaque correction, chaque retour après une soutenance a compté. Ce que vous m'avez transmis ne s'arrête pas aux examens, ça reste.</p>
+      </div>
+
+      <div style="border-left:3px solid #7c3aed;padding-left:1.2rem;">
+        <p style="font-weight:600;color:#5b21b6;margin-bottom:.4rem;" data-fr="À l'équipe administrative de l'IUT" data-en="To the IUT administrative team">À l'équipe administrative de l'IUT</p>
+        <p data-fr="On ne réalise pas toujours à quel point le travail de l'équipe administrative est essentiel : les inscriptions, les stages, les démarches, les réponses rapides aux mille questions qu'on pose. Merci pour votre bienveillance et pour tout ce que vous faites dans l'ombre pour que notre quotidien se passe bien." data-en="We do not always realise how essential the administrative team's work is: enrolments, internships, paperwork, quick answers to the thousand questions we ask. Thank you for your kindness and for everything you do behind the scenes to make our daily lives run smoothly.">On ne réalise pas toujours à quel point le travail de l'équipe administrative est essentiel : les inscriptions, les stages, les démarches, les réponses rapides aux mille questions qu'on pose. Merci pour votre bienveillance et pour tout ce que vous faites dans l'ombre pour que notre quotidien se passe bien.</p>
+      </div>
+
+      <div style="border-left:3px solid #059669;padding-left:1.2rem;">
+        <p style="font-weight:600;color:#065f46;margin-bottom:.4rem;" data-fr="À mes camarades de promotion" data-en="To my classmates">À mes camarades de promotion</p>
+        <p data-fr="Les projets en groupe, les sessions de travail tardives, les moments de galère partagée et les fous rires entre deux rendus, tout ça c'est vous aussi. On s'est tirés vers le haut, on s'est aidés, on a avancé ensemble. Merci pour l'ambiance, la solidarité et les souvenirs." data-en="Group projects, late working sessions, shared moments of struggle and laughter between deadlines, all of that was you too. We pushed each other forward, helped each other, moved together. Thank you for the atmosphere, the solidarity and the memories.">Les projets en groupe, les sessions de travail tardives, les moments de galère partagée et les fous rires entre deux rendus, tout ça c'est vous aussi. On s'est tirés vers le haut, on s'est aidés, on a avancé ensemble. Merci pour l'ambiance, la solidarité et les souvenirs.</p>
+      </div>
+
+
+<p style="text-align:center;font-style:italic;color:#6b7280;padding-top:.5rem;" data-fr="Merci à toutes et à tous. Cette page marque une fin, mais surtout un début." data-en="Thank you to everyone. This page marks an ending, but above all a beginning.">Merci à toutes et à tous. Cette page marque une fin, mais surtout un début.</p>
+
+    </div>
+  </section>
+
+</div><!-- /page -->
+
+<footer>
+  <span>© 2026 Ayat Merimi — <span data-fr="Portfolio BUT Informatique" data-en="BSc Computer Science Portfolio">Portfolio BUT Informatique</span></span>
+  <div class="footer-links">
+    <a href="https://merimia.github.io" target="_blank">merimia.github.io</a>
+    <a href="https://linkedin.com/in/ayat-merimi" target="_blank">LinkedIn</a>
+    <a href="https://github.com/merimia" target="_blank">GitHub</a>
+    <a href="mailto:ayamerimi2016@gmail.com">ayamerimi2016@gmail.com</a>
+  </div>
+</footer>
+
+<script>
+  let lang = 'fr';
+  function toggleLang() {
+    lang = lang === 'fr' ? 'en' : 'fr';
+    document.getElementById('langBtn').textContent = lang === 'fr' ? 'EN' : 'FR';
+    document.documentElement.lang = lang;
+    applyLang();
+  }
+  function applyLang() {
+    const attr = 'data-' + lang;
+    document.querySelectorAll('[data-fr]').forEach(el => {
+      const val = el.getAttribute(attr);
+      if (val !== null) el.innerHTML = val;
+    });
+  }
+</script>
+</body>
+</html>
